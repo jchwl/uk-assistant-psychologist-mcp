@@ -32,7 +32,9 @@ NICE, HCPC or any university.
 ## Where things are
 
 - `src/ap_resources_mcp/resources.json`: the resource list (no coding needed to edit)
+- `src/ap_resources_mcp/resources.schema.json`: JSON Schema for editor validation of `resources.json`
 - `src/ap_resources_mcp/server.py`: the MCP server
+- `scripts/check_links.py`: stdlib-only link checker (run `python scripts/check_links.py` locally, or via the manual/weekly workflow in `.github/workflows/links.yml`)
 - `tests/`: automatic checks, run by GitHub on every change
 - `CONTRIBUTING.md`: how to help
 

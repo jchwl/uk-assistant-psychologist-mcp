@@ -1,5 +1,7 @@
 import asyncio
 from datetime import date
+import json
+from pathlib import Path
 
 import pytest
 
@@ -147,3 +149,20 @@ def test_tools_and_resources_are_available_over_mcp():
 
     resource_uris = {str(res.uri) for res in asyncio.run(mcp.list_resources())}
     assert "ap-resources://catalog" in resource_uris
+
+
+def test_json_schema_matches_server_constants():
+    schema_path = (
+        Path(__file__).resolve().parent.parent
+        / "src"
+        / "ap_resources_mcp"
+        / "resources.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    item_schema = schema["items"]
+    props = item_schema["properties"]
+
+    assert set(item_schema["required"]) == FIELDS
+    assert tuple(props["nations"]["items"]["enum"]) == VALID_NATIONS
+    assert tuple(props["category"]["enum"]) == VALID_CATEGORIES
+    assert tuple(props["audience"]["items"]["enum"]) == VALID_AUDIENCES

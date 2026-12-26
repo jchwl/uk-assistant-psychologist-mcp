@@ -5,11 +5,15 @@ useful work.
 
 ## Suggest a resource
 
-Open an issue with the link, who it is for, and which UK nation it covers.
+Open a GitHub issue using the **Suggest a resource** form with the link, who it
+is for, and which UK nation it covers.
 
 ## Add or review an entry
 
 Edit `src/ap_resources_mcp/resources.json` on a new branch and open a pull request.
+You can point your editor at `src/ap_resources_mcp/resources.schema.json` for
+inline validation, and run `python scripts/check_links.py` to verify links
+locally.
 
 | Field | Meaning |
 |---|---|

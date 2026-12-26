@@ -1,0 +1,79 @@
+name: Suggest a resource
+description: Propose an official UK assistant psychologist resource to add to the catalogue.
+title: "Resource: "
+labels: ["resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve this directory. You do not need to code —
+        just share the official link and basic context below.
+
+  - type: input
+    id: url
+    attributes:
+      label: Official URL
+      description: Must start with `https://` and link directly to the official publisher page.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: title_publisher
+    attributes:
+      label: Title and publisher
+      placeholder: "e.g. NHS Jobs candidate portal — NHS Business Services Authority"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: nations
+    attributes:
+      label: UK nations covered
+      options:
+        - label: England
+        - label: Scotland
+        - label: Wales
+        - label: Northern Ireland
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - standards-and-regulation
+        - career-pathways
+        - training-and-applications
+        - jobs-and-pay
+        - clinical-guidelines
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: audience
+    attributes:
+      label: Who is it for?
+      options:
+        - label: aspiring-ap
+        - label: assistant-psychologist
+        - label: supervisor-and-employer
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short summary and notes
+      description: One or two sentences in your own words explaining why this link helps. Do not paste copyrighted text.
+      placeholder: "Summarise what the page covers and any nation-specific caveats."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety_confirm
+    attributes:
+      label: Safety check
+      options:
+        - label: >-
+            I confirm this suggestion contains no patient, client or colleague
+            information, no test questions/scoring keys/norms, no pasted
+            copyrighted text, and no passwords or keys.
+          required: true
