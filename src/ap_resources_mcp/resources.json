@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bps-ap-standards",
+    "title": "Expected standards for the recruitment and employment of assistant psychologists",
+    "publisher": "British Psychological Society",
+    "url": "https://www.bps.org.uk/guideline/expected-standards-recruitment-and-employment-assistant-psychologists-aps",
+    "nations": ["England", "Scotland", "Wales", "Northern Ireland"],
+    "summary": "Guidance for employers, recruiters and supervisors of assistant psychologists, also useful to assistant psychologists themselves.",
+    "review_status": "needs_review",
+    "last_checked": null
+  },
+  {
+    "id": "cap-apprenticeship-standard",
+    "title": "Clinical associate in psychology (CAP) apprenticeship standard",
+    "publisher": "Skills England",
+    "url": "https://skillsengland.education.gov.uk/apprenticeships/st0820-v1-1",
+    "nations": ["England"],
+    "summary": "Describes the clinical associate in psychology role, which is separate from the assistant psychologist role.",
+    "review_status": "needs_review",
+    "last_checked": null
+  },
+  {
+    "id": "oxford-dclinpsy-faqs",
+    "title": "Oxford clinical psychology doctorate FAQs",
+    "publisher": "Oxford Institute of Clinical Psychology Training and Research",
+    "url": "https://oxicptr.web.ox.ac.uk/faqs",
+    "nations": ["England"],
+    "summary": "Answers to applicants' questions about the doctorate, including what counts as relevant experience.",
+    "review_status": "needs_review",
+    "last_checked": null
+  }
+]

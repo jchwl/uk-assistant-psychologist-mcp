@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ap-resources-mcp"
+version = "0.0.1"
+description = "MCP server for UK assistant psychologist resources"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ap-resources-mcp = "ap_resources_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ap_resources_mcp"]
