@@ -3,16 +3,22 @@
 An early skeleton of an MCP server that helps AI assistants find trustworthy
 resources about assistant psychologist (AP) roles in the UK.
 
-**Status:** skeleton. The starter entries have not been fully reviewed yet.
+**Status:** early catalogue. All entries are currently marked `needs_review`
+until a person checks each source directly.
 
 ## What it does now
 
 | Tool | Purpose |
 |---|---|
-| `search_resources` | Search the resource list by keyword and nation |
-| `get_resource` | Show one resource by its ID |
+| `search_resources` | Search by keyword (with UK acronym support) and optional `nation`, `category` or `audience` filters |
+| `list_resources` | Browse a compact catalogue of resources filtered by `nation`, `category` or `audience` |
+| `get_resource` | Show one full resource entry by its ID |
 
-Every entry links to its source and says whether a person has reviewed it.
+It also exposes the full JSON catalogue as the MCP resource
+`ap-resources://catalog`.
+
+Every entry links to its official source and says whether a person has reviewed
+it.
 
 ## What it does not do
 
@@ -32,12 +38,71 @@ NICE, HCPC or any university.
 
 ## Run it on your computer
 
-Needs Python 3.10 or newer. From this folder:
+Needs Python 3.10 or newer.
 
+### Option A: `uv` (recommended)
+
+```bash
+uv run --no-project --with-editable ".[dev]" pytest -v
+uv --directory /path/to/uk-assistant-psychologist-mcp run ap-resources-mcp
 ```
+
+### Option B: standard Python virtual environment
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 python -m pip install -e ".[dev]"
-python -m pytest
+python -m pytest -v
 ap-resources-mcp
 ```
 
-The last command starts the server, which waits silently for an AI app to connect.
+The final command starts the server over stdio, waiting silently for an AI app
+to connect.
+
+## Connect to an AI client
+
+Replace `/path/to/uk-assistant-psychologist-mcp` with the absolute path to your
+local clone.
+
+### Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "uk-ap-resources": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/uk-assistant-psychologist-mcp",
+        "run",
+        "ap-resources-mcp"
+      ]
+    }
+  }
+}
+```
+
+### Cursor / VS Code / Antigravity (`mcpServers`)
+
+```json
+{
+  "mcpServers": {
+    "uk-ap-resources": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/uk-assistant-psychologist-mcp",
+        "run",
+        "ap-resources-mcp"
+      ]
+    }
+  }
+}
+```
+
+If you prefer not to use `uv`, set `"command"` to the path of the
+`ap-resources-mcp` executable inside your `.venv` (for example
+`/path/to/uk-assistant-psychologist-mcp/.venv/bin/ap-resources-mcp` or
+`...\.venv\Scripts\ap-resources-mcp.exe` on Windows) and omit `"args"`.

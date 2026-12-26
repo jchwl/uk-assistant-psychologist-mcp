@@ -14,8 +14,11 @@ Edit `src/ap_resources_mcp/resources.json` on a new branch and open a pull reque
 | Field | Meaning |
 |---|---|
 | `id` | Short unique name, such as `bps-ap-standards` |
-| `title`, `publisher`, `url` | What it is, who publishes it, and its official link |
+| `title`, `publisher`, `url` | What it is, who publishes it, and its official `https://` link |
 | `nations` | One or more of `England`, `Scotland`, `Wales`, `Northern Ireland` |
+| `category` | One of `standards-and-regulation`, `career-pathways`, `training-and-applications`, `jobs-and-pay`, `clinical-guidelines` |
+| `audience` | One or more of `aspiring-ap`, `assistant-psychologist`, `supervisor-and-employer` |
+| `tags` | Lowercase keywords and acronyms to aid search (for example `ap`, `dclinpsy`, `gbc`, `afc`) |
 | `summary` | One or two sentences in your own words |
 | `review_status` | `needs_review`, or `reviewed` once a person has read the source |
 | `last_checked` | Date reviewed, as `YYYY-MM-DD`, or `null` if not reviewed |
